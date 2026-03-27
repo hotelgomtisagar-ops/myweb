@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel | Hotel Gomti Sagar</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+
+<!-- ═══════════════ LOGIN SCREEN ═══════════════ -->
+<div class="login-screen" id="loginScreen">
+  <div class="login-box">
+    <div class="login-logo">Hotel Gomti Sagar <span>Admin Panel</span></div>
+    <div class="login-icon"><i class="fas fa-shield-alt"></i></div>
+    <h2>Welcome Back</h2>
+    <p>Sign in to manage bookings and enquiries</p>
+    <form class="login-form" id="loginForm" novalidate>
+      <input type="text" id="loginUser" placeholder="Username" autocomplete="username" required />
+      <input type="password" id="loginPass" placeholder="Password" autocomplete="current-password" required />
+      <div class="login-error" id="loginError"></div>
+      <button type="submit" class="login-btn"><i class="fas fa-sign-in-alt" style="margin-right:8px"></i>Sign In</button>
+    </form>
+    <p class="login-hint">Default: admin / hgs@2025</p>
+  </div>
+</div>
+
+<!-- ═══════════════ ADMIN LAYOUT ═══════════════ -->
+<div class="admin-wrapper hidden" id="adminWrapper">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">Hotel Gomti Sagar <span>Admin Panel v1.0</span></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Main</div>
+      <a href="#" data-section="dashboard">
+        <i class="fas fa-th-large"></i> Dashboard
+      </a>
+      <a href="#" data-section="bookings">
+        <i class="fas fa-calendar-check"></i> Bookings
+        <span class="badge-count red" id="badge-bookings" style="display:none">0</span>
+      </a>
+      <a href="#" data-section="enquiries">
+        <i class="fas fa-envelope"></i> Enquiries
+        <span class="badge-count" id="badge-enquiries" style="display:none">0</span>
+      </a>
+      <div class="nav-section-label" style="margin-top:12px;">System</div>
+      <a href="#" data-section="settings">
+        <i class="fas fa-cog"></i> Settings
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="../index.html" target="_blank"><i class="fas fa-external-link-alt"></i> View Website</a>
+      <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </div>
+  </aside>
+
+  <!-- MAIN AREA -->
+  <div class="main-area">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <button class="topbar-menu-btn" id="sidebarToggle"><i class="fas fa-bars"></i></button>
+      <div class="topbar-title">Dashboard <span id="topbar-subtitle"></span></div>
+      <div class="topbar-actions">
+        <span class="topbar-date"></span>
+        <div class="topbar-user"><i class="fas fa-user-circle"></i> Admin</div>
+        <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+      </div>
+    </header>
+
+    <!-- PAGE CONTENT -->
+    <div class="page-content">
+
+      <!-- ═══════ DASHBOARD ═══════ -->
+      <div class="page-section active" id="sec-dashboard">
+
+        <div class="stats-grid">
+          <div class="stat-card green">
+            <div class="stat-icon"><i class="fas fa-calendar-alt"></i></div>
+            <div class="stat-info">
+              <div class="stat-label">Total Bookings</div>
+              <div class="stat-value" id="stat-total">0</div>
+              <div class="stat-change">All time</div>
+            </div>
+          </div>
+          <div class="stat-card red">
+            <div class="stat-icon"><i class="fas fa-bell"></i></div>
+            <div class="stat-info">
+              <div class="stat-label">New Bookings</div>
+              <div class="stat-value" id="stat-new">0</div>
+              <div class="stat-change">Awaiting action</div>
+            </div>
+          </div>
+          <div class="stat-card gold">
+            <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+            <div class="stat-info">
+              <div class="stat-label">Confirmed</div>
+              <div class="stat-value" id="stat-confirmed">0</div>
+              <div class="stat-change">Active stays</div>
+            </div>
+          </div>
+          <div class="stat-card blue">
+            <div class="stat-icon"><i class="fas fa-inbox"></i></div>
+            <div class="stat-info">
+              <div class="stat-label">New Enquiries</div>
+              <div class="stat-value" id="stat-enquiries">0</div>
+              <div class="stat-change">Unread messages</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="quick-actions">
+          <button class="quick-action-btn" onclick="navigateTo('bookings')">
+            <i class="fas fa-calendar-plus"></i>
+            <span>View All Bookings</span>
+          </button>
+          <button class="quick-action-btn" onclick="navigateTo('enquiries')">
+            <i class="fas fa-envelope-open"></i>
+            <span>View Enquiries</span>
+          </button>
+          <button class="quick-action-btn" onclick="window.open('../booking.html','_blank')">
+            <i class="fas fa-external-link-alt"></i>
+            <span>Booking Page</span>
+          </button>
+        </div>
+
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <h3><i class="fas fa-clock"></i> Recent Bookings</h3>
+            <div class="admin-card-actions">
+              <button class="btn btn-outline btn-sm" onclick="navigateTo('bookings')">View All <i class="fas fa-arrow-right"></i></button>
+            </div>
+          </div>
+          <div class="admin-card-body">
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Guest</th><th>Room</th><th>Check-in</th><th>Check-out</th><th>Status</th><th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="recent-bookings-body">
+                  <tr><td colspan="6"><div class="empty-state"><i class="fas fa-spinner fa-spin"></i><p>Loading...</p></div></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Info boxes -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <h3><i class="fas fa-info-circle"></i> Hotel Contact Info</h3>
+            </div>
+            <div class="admin-card-body" style="padding:20px 24px;">
+              <p style="font-size:.88rem;line-height:1.9;color:#555;">
+                <i class="fas fa-phone" style="color:var(--green);width:18px"></i> 05962-231919<br/>
+                <i class="fab fa-whatsapp" style="color:#25d366;width:18px"></i> +91 94120 44278<br/>
+                <i class="fas fa-envelope" style="color:var(--gold);width:18px"></i> hotelgomtisagar@gmail.com<br/>
+                <i class="fas fa-map-marker-alt" style="color:#e53e3e;width:18px"></i> Pawar Market, Dharanaula Road, Almora 263601
+              </p>
+            </div>
+          </div>
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <h3><i class="fas fa-download"></i> Export Data</h3>
+            </div>
+            <div class="admin-card-body" style="padding:20px 24px;display:flex;flex-direction:column;gap:12px;">
+              <button class="btn btn-primary" onclick="exportBookings()"><i class="fas fa-file-csv"></i> Export Bookings (CSV)</button>
+              <button class="btn btn-outline" onclick="exportEnquiries()"><i class="fas fa-file-csv"></i> Export Enquiries (CSV)</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <!-- END DASHBOARD -->
+
+      <!-- ═══════ BOOKINGS ═══════ -->
+      <div class="page-section" id="sec-bookings">
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <h3><i class="fas fa-calendar-check"></i> All Booking Requests</h3>
+            <div class="admin-card-actions">
+              <button class="btn btn-outline btn-sm" onclick="exportBookings()"><i class="fas fa-download"></i> Export CSV</button>
+              <button class="btn btn-primary btn-sm" onclick="loadAllData();renderBookings()"><i class="fas fa-sync"></i> Refresh</button>
+            </div>
+          </div>
+          <div class="filter-bar">
+            <input type="text" id="booking-search" placeholder="Search guest, phone, ID..." oninput="filterBookings()" />
+            <select id="booking-status-filter" onchange="filterBookings()">
+              <option value="">All Statuses</option>
+              <option>New</option>
+              <option>Pending</option>
+              <option>Confirmed</option>
+              <option>Cancelled</option>
+            </select>
+            <span class="filter-count" id="bookings-count">— records</span>
+          </div>
+          <div class="admin-card-body">
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ID</th><th>Guest</th><th>Room Type</th><th>Dates</th><th>Guests</th><th>Status</th><th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="bookings-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- END BOOKINGS -->
+
+      <!-- ═══════ ENQUIRIES ═══════ -->
+      <div class="page-section" id="sec-enquiries">
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <h3><i class="fas fa-envelope"></i> Contact Enquiries</h3>
+            <div class="admin-card-actions">
+              <button class="btn btn-outline btn-sm" onclick="exportEnquiries()"><i class="fas fa-download"></i> Export CSV</button>
+              <button class="btn btn-primary btn-sm" onclick="loadAllData();renderEnquiries()"><i class="fas fa-sync"></i> Refresh</button>
+            </div>
+          </div>
+          <div class="filter-bar">
+            <input type="text" id="enq-search" placeholder="Search name, phone, message..." oninput="filterEnquiries()" />
+            <select id="enq-subject-filter" onchange="filterEnquiries()">
+              <option value="">All Subjects</option>
+              <option value="room">Room Enquiry</option>
+              <option value="banquet">Banquet / Event</option>
+              <option value="general">General Info</option>
+              <option value="travel">Travel Help</option>
+              <option value="feedback">Feedback</option>
+              <option value="other">Other</option>
+            </select>
+            <select id="enq-status-filter" onchange="filterEnquiries()">
+              <option value="">All Statuses</option>
+              <option>New</option>
+              <option>Read</option>
+              <option>Replied</option>
+            </select>
+            <span class="filter-count" id="enquiries-count">— records</span>
+          </div>
+          <div class="admin-card-body">
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ID</th><th>Guest</th><th>Subject</th><th>Message</th><th>Status</th><th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="enquiries-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- END ENQUIRIES -->
+
+      <!-- ═══════ SETTINGS ═══════ -->
+      <div class="page-section" id="sec-settings">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+
+          <!-- Hotel Info -->
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <h3><i class="fas fa-hotel"></i> Hotel Information</h3>
+            </div>
+            <div class="admin-card-body" style="padding:24px">
+              <div class="settings-form">
+                <div>
+                  <label>Hotel Name</label>
+                  <input type="text" id="setting-name" value="Hotel Gomti Sagar" />
+                </div>
+                <div>
+                  <label>Phone Number</label>
+                  <input type="text" id="setting-phone" value="05962-231919" />
+                </div>
+                <div>
+                  <label>WhatsApp Number</label>
+                  <input type="text" id="setting-whatsapp" value="9412044278" />
+                </div>
+                <div>
+                  <label>Email Address</label>
+                  <input type="email" id="setting-email" value="hotelgomtisagar@gmail.com" />
+                </div>
+                <div>
+                  <label>Address</label>
+                  <textarea id="setting-address">Pawar Market, Dharanaula Road, Almora, Uttarakhand 263601</textarea>
+                </div>
+                <button class="btn btn-primary" onclick="saveSettings()"><i class="fas fa-save"></i> Save Settings</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Check-in / Check-out + Danger Zone -->
+          <div style="display:flex;flex-direction:column;gap:24px;">
+            <div class="admin-card">
+              <div class="admin-card-header">
+                <h3><i class="fas fa-clock"></i> Check-in / Check-out Times</h3>
+              </div>
+              <div class="admin-card-body" style="padding:24px">
+                <div class="settings-form">
+                  <div>
+                    <label>Check-in Time</label>
+                    <input type="time" id="setting-checkin" value="12:00" />
+                  </div>
+                  <div>
+                    <label>Check-out Time</label>
+                    <input type="time" id="setting-checkout" value="11:00" />
+                  </div>
+                  <button class="btn btn-primary" onclick="saveSettings()"><i class="fas fa-save"></i> Save</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="admin-card">
+              <div class="admin-card-header">
+                <h3><i class="fas fa-download"></i> Data Export</h3>
+              </div>
+              <div class="admin-card-body" style="padding:24px;display:flex;flex-direction:column;gap:12px">
+                <button class="btn btn-primary" onclick="exportBookings()"><i class="fas fa-file-csv"></i> Export All Bookings (.csv)</button>
+                <button class="btn btn-outline" onclick="exportEnquiries()"><i class="fas fa-file-csv"></i> Export All Enquiries (.csv)</button>
+              </div>
+            </div>
+
+            <div class="admin-card" style="border-top:3px solid #e53e3e">
+              <div class="admin-card-header">
+                <h3 style="color:#e53e3e"><i class="fas fa-exclamation-triangle"></i> Danger Zone</h3>
+              </div>
+              <div class="admin-card-body" style="padding:20px 24px">
+                <p style="font-size:.85rem;color:#555;margin-bottom:16px;line-height:1.6;">This will permanently delete all booking and enquiry records from local storage. This action cannot be undone.</p>
+                <button class="btn btn-danger" onclick="clearAllData()"><i class="fas fa-trash-alt"></i> Clear All Data</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Admin Credentials Info -->
+        <div class="admin-card" style="margin-top:0">
+          <div class="admin-card-header">
+            <h3><i class="fas fa-key"></i> Admin Credentials</h3>
+          </div>
+          <div class="admin-card-body" style="padding:20px 24px">
+            <p style="font-size:.88rem;color:#555;line-height:1.8">
+              To change admin credentials, edit the <code style="background:#f4f6f9;padding:2px 6px;border-radius:4px">ADMIN_USER</code> and <code style="background:#f4f6f9;padding:2px 6px;border-radius:4px">ADMIN_PASS</code> constants at the top of <strong>admin/admin.js</strong>.
+              Current login: <strong>admin</strong> / <strong>hgs@2025</strong>
+            </p>
+          </div>
+        </div>
+
+      </div>
+      <!-- END SETTINGS -->
+
+    </div>
+    <!-- END PAGE CONTENT -->
+
+  </div>
+  <!-- END MAIN AREA -->
+
+</div>
+<!-- END ADMIN WRAPPER -->
+
+<!-- ═══════ MODAL ═══════ -->
+<div class="modal-overlay" id="mainModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 id="modalTitle">Details</h3>
+      <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-footer" id="modalFooter"></div>
+  </div>
+</div>
+
+<!-- ═══════ TOAST ═══════ -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="admin.js"></script>
+</body>
+</html>
